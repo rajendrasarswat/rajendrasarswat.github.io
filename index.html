@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rajendra Prasad Sarswat</title>
+<meta name="description" content="Rajendra Prasad Sarswat — Data Science Analyst building credit risk models in PySpark and XGBoost. IIT Guwahati.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion-ish personal site with the rigour of a risk report
+   IDEA an annual report cover for one analyst: the model's numbers are the headline
+   PICTURE a giant vermilion funnel, 650 engineered features squeezed to 35, bleeding off the edge
+   COLOUR white / black / vermilion #ff4a1c; night vermilion on #120d0b
+   TYPE Sofia Sans Condensed 800 + Instrument Sans
+   LAYOUT nav; name top-left over the funnel mass; figures row; then banded sections; phone stacks name, funnel, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#141110,#f4ece8);--mute:light-dark(#5d5753,#b3a7a1);--line:light-dark(#e6e1de,#33281f);--v:light-dark(#ff4a1c,#ff6a40);--soft:light-dark(#fff1ec,#22150f);--card:light-dark(#faf8f7,#1a1210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:24px;font-weight:600;letter-spacing:-.01em}
+a{color:inherit}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
+.logo{font:800 22px/1 "Sofia Sans Condensed",sans-serif;text-decoration:none}
+.logo b{color:var(--v)}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+.links a{text-decoration:none;color:var(--mute);padding:6px 0}
+.links a:hover,.links a:focus-visible{color:var(--v)}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Rajendra<b>.</b></a>
+  <div class="links">
+    <a href="#work">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:stretch;padding-bottom:0}
+.hero .txt{padding-block:clamp(24px,4vw,56px)}
+.hero h1{font-size:clamp(48px,7vw,92px)}
+.hero h1 span{display:block}
+.role{font-size:clamp(18px,1.8vw,21px);font-weight:600;margin:20px 0 10px}
+.lead{color:var(--mute);max-width:34em;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.p{background:var(--v);border-color:var(--v);color:#fff}
+.btn:hover,.btn:focus-visible{transform:translateY(-1px);outline:2px solid var(--v);outline-offset:2px}
+#funnel{min-height:440px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border-top:2px solid var(--ink);margin-top:0}
+.figs div{padding:18px 16px 18px 0;border-right:1px solid var(--line)}
+.figs div:last-child{border-right:0}
+.figs strong{display:block;font:800 clamp(34px,4vw,48px)/1 "Sofia Sans Condensed",sans-serif;white-space:nowrap}
+.figs strong i{font-style:normal;color:var(--v)}
+.figs span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}#funnel{min-height:300px}.figs div{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<header id="top" class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="hero">
+      <div class="txt">
+        <h1><span>Rajendra</span><span>Prasad Sarswat</span></h1>
+        <p class="role">Analyst, Data Science · Credit risk &amp; ML</p>
+        <p class="lead">I build credit risk models that lenders actually use: probability-of-default scorecards, repricing engines and PySpark pipelines for home-loan portfolios. Chemical engineer from IIT Guwahati, now turning loan data into early warnings.</p>
+        <div class="btns">
+          <a class="btn p" href="#contact">Get in touch</a>
+          <a class="btn" href="https://linkedin.com/in/rajendrasarswat" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/rajendrasarswat" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div id="funnel" class="fig" role="img" aria-label="Feature funnel: 650 engineered features reduced to 35 through CSI, XGBoost gain importance, correlation filter and RFE"><svg id="fs"></svg></div>
+    </div>
+    <div class="figs">
+      <div><strong>0.86</strong><span>Out-of-time AUC on the PD model</span></div>
+      <div><strong>57.6<i>%</i></strong><span>KS statistic</span></div>
+      <div><strong>60<i>%</i></strong><span>of defaulters caught in the top decile</span></div>
+      <div><strong>3L<i>+</i></strong><span>active home-loan accounts scored</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:32px}
+.sec-h p{margin:0;color:var(--mute)}
+.job{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px 40px;padding:28px 0;border-top:1px solid var(--line)}
+.job .when{font-weight:600;white-space:nowrap}
+.job .where{color:var(--mute);font-size:15px;margin-top:4px}
+.job h3{margin-bottom:6px}
+.job .co{color:var(--mute);margin:0 0 16px}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:12px}
+.pt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.pt b{display:block;font-size:16px;margin-bottom:4px}
+.pt p{margin:0;font-size:15px;color:var(--mute)}
+.pt.k{background:var(--soft);border-color:color-mix(in srgb,var(--v) 35%,transparent)}
+ul.plain{margin:0;padding-left:1.1em}
+ul.plain li{margin-bottom:6px}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="work" class="band">
+  <div class="wrap">
+    <div class="sec-h"><h2>Experience</h2><p>Risk models, pricing engines and production pipelines</p></div>
+
+    <article class="job">
+      <div><div class="when">May 2026 – Present</div><div class="where">Gurugram, India</div></div>
+      <div>
+        <h3>Analyst – Data Science</h3>
+        <p class="co">FN MathLogic Consulting Services · Client: PNB Housing Finance</p>
+        <div class="pts">
+          <div class="pt k"><b>12-month PD model</b><p>Flags 60+ DPD risk across 3 lakh+ active home-loan accounts so the risk team can reach stressed customers before they turn delinquent. OOT AUC 0.86, KS 57.6%, ~110x risk separation.</p></div>
+          <div class="pt"><b>650+ features → 35</b><p>Engineered from CRIF bureau and internal loan data in PySpark; reduced via CSI, XGBoost gain, correlation filter and RFE; XGBoost tuned with Optuna.</p></div>
+          <div class="pt"><b>Validated and documented</b><p>PSI 0.013, CSI &lt; 0.1 and actual-vs-predicted checks; wrote the model documentation.</p></div>
+          <div class="pt k"><b>Balance at Risk</b><p>PD × POS showed BAR growing 44% against 23% POS even as delinquency fell, exposing hidden risk in Non-Salaried, Non-Housing and &lt;6 MOB loans (Tableau).</p></div>
+          <div class="pt"><b>Reactive repricing engine</b><p>Replaced manual pricing: three personalised rate cuts and interest-neutral top-ups per customer from risk band, FOIR, LTV and vintage.</p></div>
+          <div class="pt"><b>Scorecards in production</b><p>Prime &amp; Roshni underwriting scorecards as PySpark batch pipelines with logging and a scoring API; monthly Collections, Self-Cure and Early Warning scoring.</p></div>
+          <div class="pt"><b>LLM news agent</b><p>Agentic pipeline that classifies housing-finance news into a fortnightly competitor-intelligence newsletter for client leadership.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="job">
+      <div><div class="when">Feb 2026 – Apr 2026</div><div class="where">Pune, India</div></div>
+      <div>
+        <h3>Data Analyst Intern</h3>
+        <p class="co">Ciper Analytics</p>
+        <ul class="plain">
+          <li>Analysed large-scale voter and demographic datasets for political analytics projects.</li>
+          <li>Automated Excel-to-PowerPoint reporting with Advanced Excel, VBA and Python, cutting manual effort.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+#projects{background:var(--ink);color:var(--bg)}
+#projects .sec-h p{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:16px}
+.pc{border:1px solid color-mix(in srgb,var(--bg) 22%,var(--ink));border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.pc .meta{font-size:14px;color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.pc .big{font:800 44px/1 "Sofia Sans Condensed",sans-serif;color:var(--v)}
+.pc .big small{font-size:16px;font-weight:600;color:color-mix(in srgb,var(--bg) 70%,var(--ink));margin-left:6px}
+.pc ul{margin:0;padding-left:1.1em;font-size:15px}
+.pc ul li{margin-bottom:5px}
+.pc .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.pc .tags span{font-size:13px;border:1px solid color-mix(in srgb,var(--bg) 30%,var(--ink));border-radius:999px;padding:3px 10px}
+.pc a.gh{font-weight:600;font-size:15px;color:var(--v)}
+</style>
+<section id="projects" class="band">
+  <div class="wrap">
+    <div class="sec-h"><h2>Projects</h2><p>Credit risk, healthcare and computer vision</p></div>
+    <div class="proj">
+      <div class="pc">
+        <div class="meta">May 2026 · Training project, FN MathLogic</div>
+        <h3>Credit default prediction from bureau data</h3>
+        <div class="big">0.42<small>log loss, down from 0.63</small></div>
+        <ul>
+          <li>Predicted 60+ DPD within 9 months for 90K users; cut 264 → 35 features via IV, correlation and XGBoost.</li>
+          <li>Compared Decision Tree, Random Forest and XGBoost tuned with RandomizedSearchCV; best AUC 0.69, KS 27.7%.</li>
+          <li>Showed class-weighting distorted probabilities; removing it improved calibration with no loss in AUC or KS.</li>
+        </ul>
+        <div class="tags"><span>XGBoost</span><span>WoE / IV</span><span>Calibration</span></div>
+      </div>
+      <div class="pc">
+        <div class="meta">Jun – Jul 2024 · Self project</div>
+        <h3>Stroke prediction</h3>
+        <div class="big">0.95<small>test recall</small></div>
+        <ul>
+          <li>A missed stroke costs more than a false alarm, so models were optimised for recall across LR, SVM, DT, RF and XGBoost.</li>
+          <li>10-fold CV with GridSearchCV; deployed as a Streamlit app.</li>
+        </ul>
+        <div class="tags"><span>Scikit-learn</span><span>Streamlit</span></div>
+        <a class="gh" href="https://github.com/rajendrasarswat/STROKE_PREDICTION" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <div class="pc">
+        <div class="meta">May – Jun 2024 · Self project</div>
+        <h3>Dog breed classifier</h3>
+        <div class="big">79.9%<small>test accuracy, ResNet-50</small></div>
+        <ul>
+          <li>CNN breed classifier via transfer learning (VGG-16/19, ResNet-50) with OpenCV face detection.</li>
+          <li>Trained on 8,000+ images.</li>
+        </ul>
+        <div class="tags"><span>Keras</span><span>Transfer learning</span><span>OpenCV</span></div>
+        <a class="gh" href="https://github.com/rajendrasarswat/DOG_BREED_CLASSIFIER" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:28px}
+.sk h3{font-size:20px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--v)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px}
+</style>
+<section id="skills" class="band">
+  <div class="wrap">
+    <div class="sec-h"><h2>Skills</h2><p>From raw bureau files to a monitored model</p></div>
+    <div class="sk" id="skl"></div>
+  </div>
+</section>
+
+<style>
+#education{background:var(--soft)}
+.ed{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th.n{text-align:right}
+.ach{display:grid;gap:14px}
+.ach div{background:var(--bg);border-radius:12px;padding:18px;border:1px solid var(--line)}
+.ach strong{display:block;font:800 30px/1 "Sofia Sans Condensed",sans-serif;color:var(--v);margin-bottom:6px}
+.courses{margin-top:22px;font-size:15px;color:var(--mute)}
+.courses b{color:var(--ink);font-weight:600}
+@media(max-width:800px){.ed{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 4px}}
+</style>
+<section id="education" class="band">
+  <div class="wrap">
+    <div class="sec-h"><h2>Education &amp; achievements</h2></div>
+    <div class="ed">
+      <div>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>Qualification</th><th>Institute / Board</th><th class="n">Score</th><th class="n">Year</th></tr></thead>
+          <tbody>
+            <tr><td>B.Tech, Chemical Engineering</td><td>IIT Guwahati</td><td class="n">7.06 CPI</td><td class="n">2021–25</td></tr>
+            <tr><td>Senior Secondary</td><td>RBSE</td><td class="n">87.8%</td><td class="n">2020</td></tr>
+            <tr><td>Secondary</td><td>RBSE</td><td class="n">90.67%</td><td class="n">2018</td></tr>
+          </tbody>
+        </table></div>
+        <p class="courses"><b>Key courses:</b> Introduction to Computing (theory and lab), Computer Aided Numerical Methods, MATLAB, Linear Algebra, Real Analysis, Ordinary Differential Equations, Applications of AI and ML in Chemical Engineering.</p>
+      </div>
+      <div class="ach">
+        <div><strong>AIR 2695</strong>JEE Main 2021, among about 1 million candidates</div>
+        <div><strong>FFE Scholar</strong>Scholarship from Foundation For Excellence</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact{background:var(--v);color:#fff}
+.ct{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+#contact h2{font-size:clamp(40px,6vw,72px)}
+#contact p{margin:16px 0 0;max-width:30em;font-size:17px}
+.cl{display:grid;gap:10px}
+.cl a,.cl button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 18px;background:rgba(0,0,0,.14);border:1.5px solid rgba(255,255,255,.55);border-radius:12px;color:#fff;text-decoration:none;font:600 16px "Instrument Sans",sans-serif;cursor:pointer;text-align:left}
+.cl a:hover,.cl button:hover,.cl a:focus-visible,.cl button:focus-visible{background:rgba(0,0,0,.28);outline:2px solid #fff;outline-offset:2px}
+.cl span{overflow-wrap:anywhere}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:760px){.ct{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact" class="band">
+  <div class="wrap ct">
+    <div>
+      <h2>Let’s talk risk, data and models.</h2>
+      <p>Open to roles in credit risk, data science and ML engineering. Email is the quickest way to reach me.</p>
+    </div>
+    <div class="cl">
+      <button id="copy" type="button"><span>rajendratawaniya941@gmail.com</span><span id="cs">Copy</span></button>
+      <a href="https://linkedin.com/in/rajendrasarswat" target="_blank" rel="noopener"><span>LinkedIn · rajendrasarswat</span><span>↗</span></a>
+      <a href="https://github.com/rajendrasarswat" target="_blank" rel="noopener"><span>GitHub · rajendrasarswat</span><span>↗</span></a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Rajendra Prasad Sarswat</span><span>Gurugram, India</span></div></footer>
+
+<script>
+{
+const skills=[
+  ['Programming & tools',['Python','SQL','PySpark','C/C++','AWS S3','Git','Tableau','Power BI','Excel / VBA','Streamlit']],
+  ['ML & statistics',['XGBoost','Random Forest','Logistic Regression','WoE / IV','Optuna','Scikit-learn','Keras','LLM agents']],
+  ['Model validation',['AUC','KS','Gini','PSI / CSI','Capture rate','Actual vs predicted','OOT testing']]
+];
+document.getElementById('skl').innerHTML=skills.map(([h,l])=>`<div><h3>${h}</h3><div class="chips">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+const s=document.getElementById('fs');
+const stages=['650+ engineered features','CSI stability','XGBoost gain','Correlation filter','RFE'];
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const n=stages.length,top=10,bot=H,mid=W*0.58,maxW=W*1.05,minW=Math.max(44,W*0.11);
+  const outH=Math.min(110,H*0.24),fH=bot-top-outH;
+  const wAt=y=>{const t=(y-top)/fH;return maxW-(maxW-minW)*Math.pow(t,0.7)};
+  let d=`M${mid-maxW/2},${top}`;
+  for(let i=0;i<=40;i++){const y=top+fH*i/40;d+=` L${mid+wAt(y)/2},${y}`}
+  d+=` L${mid+minW/2},${bot} L${mid-minW/2},${bot}`;
+  for(let i=40;i>=0;i--){const y=top+fH*i/40;d+=` L${mid-wAt(y)/2},${y}`}
+  d+='Z';
+  const bandH=fH/n;let g='';
+  for(let i=0;i<n;i++){
+    const y=top+bandH*i,ym=y+bandH/2;
+    g+=`<line x1="0" x2="${W}" y1="${y+bandH}" y2="${y+bandH}" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>`;
+    const fs=W<420?13:15;
+    g+=`<text x="${mid}" y="${ym+5}" text-anchor="middle" fill="#fff" font-size="${fs}" font-weight="${i?500:700}" font-family="Instrument Sans,sans-serif">${stages[i]}</text>`;
+  }
+  const big=Math.min(96,outH*0.85);
+  s.innerHTML=`<defs><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--v)"/><stop offset="1" stop-color="color-mix(in srgb,var(--v) 78%,#000)"/></linearGradient><clipPath id="cp"><path d="${d}"/></clipPath></defs>
+  <path d="${d}" fill="url(#gv)"/>
+  <g clip-path="url(#cp)">${g}<rect x="${mid}" y="0" width="${W}" height="${H}" fill="#000" opacity=".07"/></g>
+  <text x="${mid-minW/2-14}" y="${bot-14}" text-anchor="end" fill="var(--ink)" font-family="Sofia Sans Condensed,sans-serif" font-weight="800" font-size="${big}">35</text>
+  <text x="${mid+minW/2+14}" y="${bot-big*0.55}" fill="var(--mute)" font-size="14" font-family="Instrument Sans,sans-serif">features in the</text>
+  <text x="${mid+minW/2+14}" y="${bot-big*0.55+18}" fill="var(--mute)" font-size="14" font-family="Instrument Sans,sans-serif">final PD model</text>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const cb=document.getElementById('copy'),cs=document.getElementById('cs');
+cb.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('rajendratawaniya941@gmail.com');cs.textContent='Copied ✓'}
+  catch(e){cs.textContent='Select & copy'}
+  setTimeout(()=>cs.textContent='Copy',2200);
+});
+}
+</script>
+</body>
+</html>
